@@ -2,7 +2,7 @@
   <div class="mainContainer noselect aboutMeContainer">
     <div class="firstContainer">
         <h1 class="titleHome title aboutTitle">ABOUT ME</h1>
-        <p class="subtitleHome title aboutSubtitle">Hi! I´m Alex 😉 A frontend web developer passionate about solving creative challenges with responsive, cross-platform tools</p>
+        <p class="subtitleHome title aboutSubtitle">Hi! I´m Alex 😉 A software developer passionate about solving creative challenges with responsive with cross-platform tools, adaptable and critic</p>
         <div class="buttonsContainer">
             <CoolButtons label="Projects" @pressed="console.log('pulsado')"/>
             <CoolButtons label="Experience" style="decorated"/>

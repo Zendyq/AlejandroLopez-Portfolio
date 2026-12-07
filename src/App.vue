@@ -10,4 +10,8 @@ import Header from './components/general/Header.vue';
 import Home from './pages/Home.vue';
 
 </script>
-<style scoped></style>
+<style scoped>
+html {
+  scroll-behavior: smooth;
+}
+</style>

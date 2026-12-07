@@ -1,5 +1,5 @@
 <template>
-  <div class="container" @click="openLink" :data-tooltip="data.name">
+  <div class="container" @click="openLink(data.link)" :data-tooltip="data.name">
     <img :src="data.img" alt="svg">
   </div>
 </template>
@@ -13,8 +13,8 @@ const props = defineProps({
 });
 
 
-function openLink (){
-    window.open('https://vuejs.org/');
+function openLink (link) {
+    window.open(link, '_blank');
 }
 </script>
 <style scoped>

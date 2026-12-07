@@ -1,12 +1,13 @@
 <template>
     <div class="slideContainer">
         <div class="video">
-            <video :src="data.video" 
+            <video v-if="data.video" :src="data.video" @click="data.link ? navigateToProject(data.link) : null"
             autoplay
             muted
             loop
             playsinline>
             </video>
+            <img class="proyectImage" v-else :src="data.image" alt="Project Image" />
         </div>
         <div class="content">
             <h1 class="title titleContent"> {{data.title}}</h1>
@@ -26,6 +27,10 @@ const props = defineProps({
     }
 });
 
+function navigateToProject(link){
+    window.open(link, '_blank');
+}
+
 </script>
 <style scoped>
 .slideContainer{
@@ -43,6 +48,7 @@ const props = defineProps({
   border-radius: 20px;
   overflow: hidden;
   background: black;
+  cursor: pointer;
 }
 
 .video video {
@@ -56,6 +62,16 @@ const props = defineProps({
   transform: scale(1.205);
 }
 
+.proyectImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.proyectImage:hover {
+  transform: scale(1.205);
+}
 
 .content{
     flex: 3;
@@ -80,6 +96,8 @@ const props = defineProps({
 
 p{
     color: white;
+    white-space: pre-line;
+    text-overflow: ellipsis;
 }
 
 .techs{

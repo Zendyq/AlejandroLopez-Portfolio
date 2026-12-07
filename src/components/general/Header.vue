@@ -1,8 +1,8 @@
 <template>
-    <div class="mainHeader">
-        <img class="logo" @click="toHome" src="../../assets/imgs/Logo.svg" alt="Header logo">
+    <div class="mainHeader" id="nav">
+        <img class="logo" href="#nav" src="../../assets/imgs/Logo.svg" alt="Header logo">
         <nav class="navBar">
-            <router-link class="title weight-700 link" :to="route.path" v-for="route in routes" :key="route">{{ route.name }}</router-link>
+            <a class="title weight-700 link" v-for="route in routes" :key="route"  :href="route.hash">{{ route.name }}</a>
         </nav>
         <button class="burguerBtn" @click="isMenuOpen = !isMenuOpen" aria-label="Abrir menú">
             <img src="@/assets/imgs/NavIcon.svg" class="burguerIcon" alt="Icon navigation menu" />
@@ -19,8 +19,4 @@ import { useRouter } from 'vue-router';
 
 const isMenuOpen = ref(false);
 const router = useRouter();
-
-function toHome(){
-    router.push({name:'HOME'});
-}
 </script>

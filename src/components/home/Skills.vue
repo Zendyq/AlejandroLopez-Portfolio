@@ -2,8 +2,8 @@
     <div class="mainContainer noselect skillsContainer">
         <h1 class="titleHome title skillsTitle">SKILLS</h1>
         <div class="contentContainer">
-            <BackContent :data="skills.back"/>
-            <FrontContent :data="skills.front"/>
+            <!-- <BackContent :data="skills.back"/> -->
+            <FrontContent :data="skills"/>
         </div>
     </div>
 </template>

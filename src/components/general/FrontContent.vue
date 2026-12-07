@@ -1,39 +1,53 @@
 <template>
     <div class="frontContent">
-        <h2 class="titleHome title frontTitle">FRONT</h2>
+        <h2 class="titleHome title frontTitle">TECHNOLOGIES</h2>
         <img class="frontImages svg1" :src="FrontSVG1" alt="Front svg 1">
         <img class="frontImages svg2" :src="FrontSVG2" alt="Front svg 2">
         <img class="frontImages svg3" :src="FrontSVG3" alt="Front svg 3">
         <img class="frontImages svg4" :src="FrontSVG4" alt="Front svg 4">
         <div class="content">
-            <div class="webContent">
-                <div class="header">
-                    <img :src="WebIcon" alt="web icon">
-                    <h3 class="miniTitle">Web</h3>
+            <div class="container1">
+                <div class="webContent">
+                    <div class="header">
+                        <img :src="WebIcon" alt="web icon">
+                        <h3 class="miniTitle">Frontend</h3>
+                    </div>
+                    <SkillLine color="white"/>
+                    <div class="skills">
+                        <Skill v-for="skill in data.front" :key="skill" :data="skill"/>
+                    </div>
                 </div>
-                <SkillLine color="white"/>
-                <div class="skills">
-                    <Skill v-for="skill in data.web" :key="skill" :data="skill"/>
+                <div class="desktopContent">
+                    <div class="header">
+                        <img :src="DesktopIcon" alt="web icon">
+                        <h3 class="miniTitle">Backend</h3>
+                    </div>
+                    <SkillLine color="white"/>
+                    <div class="skills">
+                        <Skill v-for="skill in data.back" :key="skill" :data="skill"/>
+                    </div>
                 </div>
             </div>
-            <div class="desktopContent">
-                <div class="header">
-                    <img :src="DesktopIcon" alt="web icon">
-                    <h3 class="miniTitle">Desktop</h3>
+            <div class="container2">
+                <div class="desktopContent">
+                    <div class="header">
+                        <img :src="desktopIcon" alt="web icon">
+                        <h3 class="miniTitle">Mobile</h3>
+                    </div>
+                    <SkillLine color="white"/>
+                    <div class="skills">
+                        <Skill v-for="skill in data.mobile" :key="skill" :data="skill"/>
+                    </div>
                 </div>
-                <SkillLine color="white"/>
-                <div class="skills">
-                    <Skill v-for="skill in data.desktop" :key="skill" :data="skill"/>
-                </div>
-            </div>
-            <div class="desktopContent">
-                <div class="header">
-                    <img :src="desktopIcon" alt="web icon">
-                    <h3 class="miniTitle">Mobile</h3>
-                </div>
-                <SkillLine color="white"/>
-                <div class="skills">
-                    <Skill v-for="skill in data.mobile" :key="skill" :data="skill"/>
+                <div class="desktopContent">
+                    <div class="header">
+                        <img :src="desktopIcon" alt="web icon">
+                        <h3 class="miniTitle">Cybersecurity</h3>
+                    </div>
+                    <SkillLine color="white"/>
+                    <div class="skills">
+                        <Skill v-for="skill in data.cybersecurity" :key="skill" :data="skill"/>
+                    </div>
                 </div>
             </div>
         </div>
@@ -59,10 +73,22 @@ const props = defineProps({
 
 </script>
 <style scoped>
+.container1{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.container2{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
 .frontContent{
     position: relative;
     background: #d24b4b;
-    width: 650px;
+    width: content;
     border-radius: 20px;
     padding: 40px 60px;
 }
@@ -75,10 +101,13 @@ const props = defineProps({
 }
 
 .content{
-    margin-top: -25px;
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+    margin-top: 10px;
 }
 .webContent{
-    margin-top: 55px;
+    margin-top: 25px;
 }
 
 .desktopContent{

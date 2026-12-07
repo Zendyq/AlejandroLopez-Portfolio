@@ -1,11 +1,11 @@
 <template>
     <div class="main">
         <Presentation/>
-        <About/>
-        <Projects/>
-        <Skills/>
-        <Experience/>
-        <Contact/>
+        <About id="about"/>
+        <Projects id="projects"/>
+        <Skills id="skills"/>
+        <Experience id="experience"/>
+        <Contact id="contact"/>
     </div>
 </template>
 <script setup>

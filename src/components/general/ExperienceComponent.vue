@@ -5,7 +5,7 @@
             <img v-else :src="ExpIconRed" alt="icon">
             <h2 class="workPlace title" :class="color == 'red' ? 'redTitle' : 'whiteTitle' ">{{data.title}}</h2>
         </div>
-        <h3 class="company title">{{data.company}}</h3>
+        <hr class="separator">
         <ul>
             <div v-for="exp in data.description" :key="exp" class="listContainer">
                 <img :src="color == 'red' ?  WhiteStar : RedStar " alt="icon">
@@ -46,6 +46,12 @@ const props = defineProps({
     padding-bottom: 1px; 
 }
 
+.separator{
+    margin: 30px 0;
+    border: 1px solid #9E9E9E;
+    border-radius: 10px;
+}
+
 .workPlace{
     margin: 0;
     font-size: 35px;
@@ -58,8 +64,11 @@ const props = defineProps({
 }
 
 ul{
-    margin-top: 40px;
-    margin-left: 5px;
+    margin-top: 0px;
+    margin-left: 0px;
+    margin-block-start: 0;
+    margin-block-end: 0em;
+    padding-inline-start: 0px;
 }
 
 .listContainer{

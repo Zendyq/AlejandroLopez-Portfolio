@@ -9,7 +9,7 @@
 
       <div>
         <h1 class="titleHome title">Alejandro López Gasco Fernández</h1>
-        <p class="subtitleHome title">Frontend Developer (Vue) | Full-stack JS</p>
+        <p class="subtitleHome title">Software Developer | Full-stack | Cybersecurity <span style="color: #f03b3c;">Red Hat</span></p>
         <div class="skillsHome">
           <img v-for="tech in techsSvg" :key="tech" :src="tech" alt="Technologies">
         </div>

@@ -3,28 +3,33 @@ const routes = [
     {
         path:'/',
         name:'HOME',
-        component: Home
+        component: Home,
+        hash: '#home'
     },
     {
         path:'/about',
         name:'ABOUT',
-        component: Home
+        component: Home,
+        hash: '#about'
     },
     {
         path:'/projects',
         name:'PROJECTS',
-        component: Home
+        component: Home,
+        hash: '#projects'
     },
     {
         path:'/skills',
         name:'SKILLS',
-        component: Home
+        component: Home,
+        hash: '#skills'
     },
 
     {
-        path:'/expecierce',
+        path:'/experience',
         name:'EXPERIENCE',
-        component: Home
+        component: Home,
+        hash: '#experience'
     },
 ]
 

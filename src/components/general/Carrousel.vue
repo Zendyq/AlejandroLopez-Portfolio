@@ -24,6 +24,8 @@ import Slide from './Slide.vue'
 import Arrow from './Arrow.vue'
 import { projects } from '@/data/projects'
 
+const prevIndex = computed(() => (currentIndex.value - 1 + projects.length) % projects.length)
+const nextIndex = computed(() => (currentIndex.value + 1) % projects.length)
 
 const currentIndex = ref(0)
 
@@ -35,8 +37,6 @@ const prev = () => {
   currentIndex.value = (currentIndex.value - 1 + projects.length) % projects.length
 }
 
-const prevIndex = computed(() => (currentIndex.value - 1 + projects.length) % projects.length)
-const nextIndex = computed(() => (currentIndex.value + 1) % projects.length)
 </script>
 <style scoped>
 .carousel {
