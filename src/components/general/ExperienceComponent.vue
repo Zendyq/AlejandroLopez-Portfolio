@@ -16,7 +16,7 @@
     </div>
 </template>
 <script setup>
-import ExpIconWhite from '@/assets/icons/expIconWhite.svg'
+import ExpIconWhite from '@/assets/icons/expIconwhite.svg'
 import ExpIconRed from '@/assets/icons/expIconRed.svg'
 import WhiteStar from '@/assets/icons/whiteStar.svg'
 import RedStar from '@/assets/icons/redStar.svg'
