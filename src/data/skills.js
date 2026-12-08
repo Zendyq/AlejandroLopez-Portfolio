@@ -11,7 +11,7 @@ import PythonSVG from '@/assets/imgs/Python.svg';
 import AndroidStudioSVG from '@/assets/imgs/AndroidStudio.svg';
 import LinuxSVG from '@/assets/imgs/Linux.svg';
 import KaliLinuxSVG from '@/assets/imgs/Kali.svg';
-
+ 
 export const skills ={
     front:[
         {
