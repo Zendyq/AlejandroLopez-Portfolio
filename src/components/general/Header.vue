@@ -1,7 +1,7 @@
 <template>
     <div class="mainHeader" id="nav">
         <div class="container">
-            <img class="logo" href="#nav" src="../../assets/imgs/Logo.svg" alt="Header logo">
+            <img class="logo" href="#nav" src="../../assets/imgs/logo.svg" alt="Header logo">
             <nav class="navBar">
                 <a class="title weight-700 link" v-for="route in routes" :key="route.hash" :href="route.hash">{{ route.name }}</a>
             </nav>
