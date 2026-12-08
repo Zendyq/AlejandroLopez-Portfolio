@@ -1,5 +1,5 @@
 import FlutterSVG from '@/assets/imgs/Flutter.svg';
-import TypeScriptSVG from '@/assets/imgs/TypeScript.svg';
+import TypeScriptSVG from '@/assets/imgs/Typescript.svg';
 import JavaScriptSVG from '@/assets/imgs/JavaScript.svg';
 import QuasarSVG from '@/assets/imgs/Quasar.svg';
 import TailwindSVG from '@/assets/imgs/Tailwind.svg';
