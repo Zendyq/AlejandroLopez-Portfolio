@@ -41,9 +41,9 @@ const props = defineProps({
 }
 .container{
     border-radius: 20px;
+    display: block;
     width: 500px;
-    padding: 35px 50px;   
-    padding-bottom: 1px; 
+    padding: 35px 35px;   
 }
 
 .separator{

@@ -21,35 +21,67 @@ import { contacts } from '@/data/contact';
 .contactContainer{
     position: relative;
     padding-bottom: 50px;
+    box-sizing: border-box;
+    overflow: hidden;
+    container-type: inline-size;   /* permite usar cqw = % del ancho de esta sección */
 }
 
-.arrows{
-    position: absolute;
-}
-
-.arrow1{
-    top: 0;
-    left: 200px;
-}
-
-.arrow2{
-    top: 0;
-    left: 550px;
-}
-
-.arrow3{
-    top: 0;
-    right: 600px;
-}
 .contactTitle{
+    width: 100%;
     text-align: center;
     margin-bottom: 150px;
 }
 
+/* Las flechas escalan con el ancho de la sección.
+   846px / 1645px (ancho de tu captura) ≈ 51cqw */
+.arrows{
+    position: absolute;
+    top: 0;
+    width: 51cqw;
+    height: auto;
+    pointer-events: none;
+}
+
+.arrow1{ left: 10%; }
+.arrow2{ left: 28%; }
+.arrow3{ right: 10%; }
+
 .contactComps{
     display: flex;
-    gap: 50px;
+    flex-wrap: nowrap;             /* siempre en fila mientras se muestran las flechas */
+    gap: clamp(20px, 3cqw, 50px);
+    justify-content: space-around;
+    align-items: stretch;
     width: 100%;
-    margin-top: 350px;
+    margin-top: 21cqw;             /* 350px / 1645px: el espacio de las flechas escala igual */
+}
+
+/* Punto "insostenible": las tarjetas ya no caben en fila.
+   Se quitan las flechas y las tarjetas pasan a columna */
+@media (max-width: 900px) {
+    .arrows {
+        display: none;
+    }
+
+    .contactTitle {
+        margin-bottom: 40px;
+    }
+
+    .contactComps {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 550px) {
+    .contactContainer {
+        padding-bottom: 35px;
+    }
+
+    .contactComps {
+        gap: 25px;
+    }
 }
 </style>

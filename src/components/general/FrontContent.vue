@@ -6,54 +6,56 @@
         <img class="frontImages svg3" :src="FrontSVG3" alt="Front svg 3">
         <img class="frontImages svg4" :src="FrontSVG4" alt="Front svg 4">
         <div class="content">
-            <div class="container1">
-                <div class="webContent">
-                    <div class="header">
-                        <img :src="WebIcon" alt="web icon">
-                        <h3 class="miniTitle">Frontend</h3>
-                    </div>
-                    <SkillLine color="white"/>
-                    <div class="skills">
-                        <Skill v-for="skill in data.front" :key="skill" :data="skill"/>
-                    </div>
+            <div class="webContent">
+                <div class="header">
+                    <img :src="FrontIcon" alt="web icon">
+                    <h3 class="miniTitle">Frontend</h3>
                 </div>
-                <div class="desktopContent">
-                    <div class="header">
-                        <img :src="DesktopIcon" alt="web icon">
-                        <h3 class="miniTitle">Backend</h3>
-                    </div>
-                    <SkillLine color="white"/>
-                    <div class="skills">
-                        <Skill v-for="skill in data.back" :key="skill" :data="skill"/>
-                    </div>
+                <SkillLine color="white"/>
+                <div class="skills">
+                    <Skill v-for="skill in data.front" :key="skill" :data="skill"/>
                 </div>
             </div>
-            <div class="container2">
-                <div class="desktopContent">
-                    <div class="header">
-                        <img :src="desktopIcon" alt="web icon">
-                        <h3 class="miniTitle">Mobile</h3>
-                    </div>
-                    <SkillLine color="white"/>
-                    <div class="skills">
-                        <Skill v-for="skill in data.mobile" :key="skill" :data="skill"/>
-                    </div>
+
+            <div class="desktopContent">
+                <div class="header">
+                    <img :src="BackIcon" alt="web icon">
+                    <h3 class="miniTitle">Backend</h3>
                 </div>
-                <div class="desktopContent">
-                    <div class="header">
-                        <img :src="desktopIcon" alt="web icon">
-                        <h3 class="miniTitle">Cybersecurity</h3>
-                    </div>
-                    <SkillLine color="white"/>
-                    <div class="skills">
-                        <Skill v-for="skill in data.cybersecurity" :key="skill" :data="skill"/>
-                    </div>
+                <SkillLine color="white"/>
+                <div class="skills">
+                    <Skill v-for="skill in data.back" :key="skill" :data="skill"/>
+                </div>
+            </div>
+
+            <div class="desktopContent">
+                <div class="header">
+                    <img :src="desktopIcon" alt="web icon">
+                    <h3 class="miniTitle">Mobile</h3>
+                </div>
+                <SkillLine color="white"/>
+                <div class="skills">
+                    <Skill v-for="skill in data.mobile" :key="skill" :data="skill"/>
+                </div>
+            </div>
+
+            <div class="desktopContent">
+                <div class="header">
+                    <img :src="CyberIcon" alt="web icon">
+                    <h3 class="miniTitle">Cybersecurity</h3>
+                </div>
+                <SkillLine color="white"/>
+                <div class="skills">
+                    <Skill v-for="skill in data.cybersecurity" :key="skill" :data="skill"/>
                 </div>
             </div>
         </div>
     </div>
 </template>
 <script setup> 
+import FrontIcon from '@/assets/icons/frontIcon.svg'
+import BackIcon from '@/assets/icons/backIcon.svg'
+import CyberIcon from '@/assets/icons/cyberIcon.svg'
 import WebIcon from '@/assets/icons/webIcon.svg'
 import DesktopIcon from '@/assets/icons/desktopIcon.svg'
 import desktopIcon from '@/assets/icons/mobileIcon.svg'
@@ -73,22 +75,11 @@ const props = defineProps({
 
 </script>
 <style scoped>
-.container1{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.container2{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
 
 .frontContent{
     position: relative;
     background: #d24b4b;
-    width: content;
+    max-width: 1024px;
     border-radius: 20px;
     padding: 40px 60px;
 }
@@ -100,18 +91,22 @@ const props = defineProps({
     margin: 0;
 }
 
-.content{
-    display: flex;
-    gap: 40px;
-    justify-content: space-between;
+.content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;   /* columna 1: Frontend + Backend, columna 2: Mobile + Cybersecurity */
+    column-gap: 40px;
+    row-gap: 20px;
+    width: 100%;
     margin-top: 10px;
 }
-.webContent{
-    margin-top: 25px;
-}
 
-.desktopContent{
-    margin-top: 25px ;
+.webContent,
+.desktopContent {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .header{
@@ -159,4 +154,149 @@ const props = defineProps({
     top: 40px;
     right: 40px;
 }
+
+/* Evita que el contenido sobresalga */
+.frontContent {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.content,
+.container1,
+.container2,
+.webContent,
+.desktopContent {
+    min-width: 0;
+}
+
+/* Pantallas medianas */
+@media (max-width: 1024px) {
+    .frontContent {
+        padding: 35px 40px;
+    }
+
+    .frontTitle {
+        font-size: clamp(65px, 10vw, 100px);
+    }
+
+    .content { column-gap: 25px; }
+
+    .miniTitle {
+        font-size: clamp(22px, 2.8vw, 30px);
+    }
+
+    .frontImages {
+        max-width: 75px;
+        height: auto;
+    }
+
+    .svg1 {
+        left: 6%;
+    }
+
+    .svg3 {
+        right: 9%;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .frontContent {
+        padding: 30px 25px;
+    }
+
+    .frontTitle {
+        font-size: clamp(48px, 9vw, 75px);
+    }
+
+    .content { column-gap: 18px; row-gap: 15px; }
+
+    .container1,
+    .container2 {
+        gap: 15px;
+    }
+
+    .webContent,
+    .desktopContent {
+        margin-top: 20px;
+    }
+
+    .header {
+        padding-left: 5px;
+        gap: 7px;
+    }
+
+    .miniTitle {
+        font-size: clamp(18px, 3vw, 24px);
+    }
+
+    .frontImages {
+        max-width: 55px;
+    }
+
+    .svg1 {
+        top: 110px;
+    }
+
+    .svg3 {
+        top: 130px;
+    }
+}
+
+/* Móviles */
+@media (max-width: 550px) {
+    .frontContent {
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .frontTitle {
+        font-size: clamp(35px, 9vw, 48px);
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-flow: row;   /* una sola columna en móvil */
+        row-gap: 5px;
+    }
+
+    .container1,
+    .container2 {
+        gap: 5px;
+    }
+
+    .webContent,
+    .desktopContent {
+        margin-top: 20px;
+    }
+
+    .header {
+        padding-left: 5px;
+    }
+
+    .miniTitle {
+        font-size: 23px;
+    }
+
+    .frontImages {
+        display: none;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 380px) {
+    .frontContent {
+        padding: 20px 14px;
+    }
+
+    .frontTitle {
+        font-size: 34px;
+    }
+
+    .miniTitle {
+        font-size: 20px;
+    }
+}
+
 </style>

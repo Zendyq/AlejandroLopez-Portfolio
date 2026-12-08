@@ -29,20 +29,48 @@ const techsSvg = [TailwindSVG, VueSVG, QuasarSVG, JavaScriptSVG, FlutterSVG];
 
 </script>
 <style scoped>
-@media (max-width: 1600px) {
-  .titleHome{
-    font-size: 4rem;
-  }
+.titleHome{
+  width: 100%;;
 }
 
 @media (max-width: 1200px) {
-  .homeSchedule{
+  .homeSchedule {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: 50px;
   }
 
-  .titleHome{
+  .profileContainer {
+    width: 100%;
+  }
+
+  .profileImgWrapper {
+    width: clamp(220px, 55vw, 450px);
+  }
+
+  .titleHome {
+    text-align: center;
     font-size: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .profileImgWrapper {
+    width: clamp(180px, 70vw, 350px);
+  }
+
+  .subtitleHome{
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  .titleHome {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+
+  .skillsHome{
+    margin-top: 50px;
   }
 }
 </style>

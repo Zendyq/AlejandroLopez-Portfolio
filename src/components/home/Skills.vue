@@ -15,9 +15,6 @@ import { skills } from '@/data/skills'
 
 </script>
 <style scoped>
-.skillsContainer{
-    padding-left: 0;
-}
 
 .skillsTitle{
     text-align: center;

@@ -26,13 +26,14 @@ function colorClass(index) {
 
 .experienceTitle{
     text-align: center;
+    width: 100%;
 }
 
 .experiences{
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    width: 80%;
+    width: 100%;
     gap: 100px;
     margin-top: 100px;
 }

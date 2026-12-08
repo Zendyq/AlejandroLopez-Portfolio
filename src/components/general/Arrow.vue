@@ -20,8 +20,14 @@ const props = defineProps({
 <style scoped>
 .arrowsContainer{
     display: inline-flex;
-    object-fit: contain;
     cursor: pointer;
+    zoom: var(--arrow-scale, 1);   /* el padre controla el tamaño con esta variable */
+    -webkit-tap-highlight-color: transparent;
+}
+
+.arrowsContainer img{
+    flex-shrink: 0;                /* evita que flex las encoja y se descoloquen */
+    display: block;
 }
 
 .arrowsLeft{
@@ -45,11 +51,25 @@ const props = defineProps({
     transition: all 0.2s ease-out;
 }
 
-.arrowsContainer:hover .BlackArrow{
-    transform: translateX(-40px);
+/* El efecto hover solo en dispositivos con ratón (en móvil se quedaría "pegado") */
+@media (hover: hover) {
+    .arrowsContainer:hover .BlackArrow{
+        transform: translateX(-40px);
+    }
+
+    .arrowsContainer:hover .WhiteArrow{
+        transform: translateX(40px);
+    }
 }
 
-.arrowsContainer:hover .WhiteArrow{
-    transform: translateX(40px);
+/* En táctil, un pequeño feedback al pulsar */
+@media (hover: none) {
+    .arrowsContainer:active .BlackArrow{
+        transform: translateX(-20px);
+    }
+
+    .arrowsContainer:active .WhiteArrow{
+        transform: translateX(20px);
+    }
 }
 </style>

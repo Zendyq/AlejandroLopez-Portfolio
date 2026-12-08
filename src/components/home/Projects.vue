@@ -10,11 +10,13 @@ import Carrousel from '../general/Carrousel.vue';
 </script>
 <style scoped>
 .projectsContainer {
- padding-top:0 ;   
- padding-left: 0;
+  height: auto;
+  box-sizing: border-box;
 }
-.projectsTitle{
-    text-align: center;
-    width: 100%;
+
+.projectsTitle {
+  text-align: center;
+  width: 100%;
+  font-size: clamp(2.5rem, 5vw, 5rem);
 }
 </style>

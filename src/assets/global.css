@@ -1,5 +1,6 @@
 html {
   scroll-behavior: smooth !important;
+  overflow-x: hidden;
 }
 
 body {
@@ -54,7 +55,7 @@ body {
 
 .mainHeader {
   background-color: #1a1a1a;
-  padding: 20px 5px;
+  padding: 20px 15px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -67,14 +68,22 @@ body {
   z-index: 2;
 }
 
+.container{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 80%;
+  padding:0px 20px;
+}
+
 .logo{
-  position: absolute;
-  left: 10%;
-  width: 10%;
+  flex: 1;
+  max-width: 120px;
   cursor: pointer;
 }
 
 .navBar{
+  flex: 3;
   width: 50%;
   display: flex;
   justify-content: space-around;
@@ -126,12 +135,10 @@ body {
 /* PRESENTATION */
 
 .mainContainer{
-  padding-right: 10%;
-  padding-left: 10%;
-  padding-top: 7%;
-  padding-bottom: 0%;
+  padding: 7% 10% 0;
   width: 100%;
   height: auto;
+  box-sizing: border-box;
 }
 
 .homeSchedule{
@@ -148,46 +155,75 @@ body {
 }
 
 .subtitleHome{
+  width: content;
   color: #d0d0d0;
-  font-size: 30px;
+  font-size: 2rem;
   font-weight: 600;
 }
 
-.skillsHome{
+.skillsHome {
   background: #aaaaaa;
-  width: 60%;
-  height: 100px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 100px;
   margin-top: 150px;
   padding: 20px;
+  box-sizing: border-box;
   border-radius: 20px;
+
   display: flex;
   justify-content: space-around;
+  align-items: center;
+  gap: 15px;
+}
+
+.skillsHome > img {
+  width: clamp(35px, 6vw, 100px);
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.profileContainer {
+  flex: 0 1 45%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .profileImgWrapper {
   position: relative;
   display: inline-block;
+  width: clamp(220px, 38vw, 600px);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 1;
 }
 
 .profileImgWrapper::before,
 .profileImgWrapper::after {
   content: '';
-  border-radius: 100%;
   position: absolute;
-  width: 600px;
-  height: 600px;
-  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  z-index: 0;
 }
 
 .profileImgWrapper::before {
-  top: 20px;
-  right: 20px;
+  top: 3%;
+  right: 3%;
   background-color: black;
 }
 
 .profileImgWrapper::after {
-  top: 10px;
-  right: 10px;
+  top: 1.5%;
+  right: 1.5%;
   background-color: #f03b3c;
   box-shadow: -5px 5px 5px rgba(240, 59, 60, 0.4);
 }
@@ -195,6 +231,9 @@ body {
 .profileImg {
   display: block;
   position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   filter: drop-shadow(-5px 5px 5px rgba(0, 0, 0, 0.4));
   z-index: 1;
 }
